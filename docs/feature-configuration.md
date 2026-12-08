@@ -57,6 +57,7 @@ Changes take effect in new shells. To apply immediately: `source ~/.bashrc`.
 | `NIXLPER_CUSTOM_DIR` | Path to custom scripts directory |
 | `NIXLPER_SSH_CONNECTIONS_FILE` | Path to SSH connections file |
 | `NIXLPER_SSH_IDENTITY_FILE` | Default SSH identity key |
+| `NIXLPER_UKEYS_FILE` | Path to the custom key bindings file (`ukey`) |
 | `NIXLPER_LOGTAIL_LINES` | Initial lines shown by `logtail` before following (default `10`) |
 
 ---

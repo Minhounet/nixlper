@@ -672,3 +672,36 @@ function, whereas `Function:\global:NAME` silently removes nothing.
 Windows PowerShell 5.1 reads BOM-less `.ps1` files as ANSI, so the module sources are kept pure ASCII. Under ANSI
 decoding a UTF-8 em-dash turns into bytes that PowerShell treats as a quote character. The syntax also avoids 7-only
 features (`??`, ternary, `&&`/`||`), and `$IsWindows` is only read after checking `PSEdition` (it does not exist in 5.1).
+
+---
+
+## Custom key bindings (`functions_ukey.sh`)
+
+### Mechanism
+
+`ukey add F1 'cmd'` binds the readline macro `"\C-x\C-f1": "cmd\15"` (command text plus Enter), the same form as
+`CTRL+X+L` and for the same reason: a `bind -x` callback runs in raw mode where `read`/`fzf` cannot work. The chord is
+`CTRL+X CTRL+<letter>` then a plain digit because terminals send no distinct code for `CTRL+<digit>`.
+
+"Is this chord free?" is answered from the live readline state, not from a table kept by hand:
+`{ bind -p; bind -s; bind -X; }` lists functions, macros and shell-command bindings, and a `sed` keeps the quoted key
+sequence of each line (`bind -p` prints unbound functions as `# name (not bound)`, which it drops). A sequence is
+refused when a live one equals it, is a prefix of it (that binding fires first and the digit is never read) or extends
+it (binding the chord would shadow it). Because it reads the live state, it sees `~/.inputrc`, readline defaults and
+bindings nixlper makes at runtime (macro replay on `CTRL+X+CTRL+X`).
+
+### Pitfalls
+
+- **A `bind` inside `$(...)` is lost.** Command substitution is a subshell, so `out="$(_ukey_add …)"` returns the
+  message but leaves readline untouched. The unit tests run `add`/`rm`/`load` through `_run` (current shell, output to
+  a file) whenever they assert on the bind state.
+- **`bind` only works with line editing on.** Interactive shells have it; the tests run `set -o emacs`.
+- **Dynamic scoping.** `_build_command_registry` assigns a variable named `file` without declaring it local to this
+  module, so a `local -r file` in a caller (here `ukey list`/`owner`) makes it fail silently with "readonly variable"
+  and the registry comes back empty: the table then loses its nixlper rows. The module uses `ukeys_file` for that reason.
+- **`list` dedupes by key, not by text.** An annotation (`CTRL+X+D`) and a readline sequence (`\C-x\C-d`) are both
+  reduced to the keys pressed (`xd`), so `CTRL+X CTRL+D` and `CTRL+X D` would count as the same row. Only the table is
+  affected: the collision check compares exact sequences.
+- **Load order.** `_i_ukey_load` runs last in `_i_load_bindings`, after unbinding its own earlier entries (re-sourcing
+  nixlper must not read them as collisions). An entry that collides with a binding nixlper added in a later version is
+  skipped with an error, never overridden.

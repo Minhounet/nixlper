@@ -31,6 +31,7 @@ Ouvrez un nouveau shell. C'est tout.
 | 📋 Copier et déplacer des fichiers | [Fichiers & Dossiers](feature-files-folders.md) |
 | 🎯 Rassembler des fichiers de partout et les transférer | [Zone de transit](feature-target-staging.md) |
 | 🔁 Automatiser des commandes répétitives | [Macros](feature-macros.md) |
+| ⌨️ Associer vos commandes à des raccourcis clavier | [Touches personnalisées](feature-custom-keys.md) |
 | ⚙️ Personnaliser nixlper à votre goût | [Configuration](feature-configuration.md) |
 | 🔑 Se connecter instantanément à des hôtes SSH | [Connexions SSH](feature-ssh.md) |
 | ⚡ Tuer des processus par nom ou port | [Gestion des processus](feature-processes.md) |

@@ -35,6 +35,17 @@ Conventions that hold for every module (file names `functions_<x>.sh` → `test_
   before following). Docs: `docs/feature-logs.md` / `docs/fr/feature-logs.md`, help:
   `src/main/help/help_logs`, tests: `src/test/bash/test_functions_logtail.sh`.
 
+- **`functions_ukey.sh`** — `ukey add|rm|list|free` (`@args` command, no keybind of its own): user-defined
+  `CTRL+X CTRL+<letter>` + digit chords. The collision check reads the live readline state (`bind -p`, `bind -s`,
+  `bind -X`) rather than a hand-kept table, so it also sees `~/.inputrc`, readline defaults and bindings made by
+  nixlper at runtime (such as the macro replay); a chord is refused if its sequence, a prefix of it or an extension of
+  it is bound. `ukey list` merges the palette's `@keybind` annotations (names and descriptions), the custom file and
+  any other live `CTRL+X` binding. Bindings insert the command plus Enter (never `bind -x`, so `read`/`fzf` work) and
+  are stored as `CHORD|description|command` (the command is last because it may contain `|`) in `NIXLPER_UKEYS_FILE`.
+  Loaded last by `_i_load_bindings`, after dropping its own earlier bindings so re-sourcing is not a collision. Docs:
+  `docs/feature-custom-keys.md` / `docs/fr/feature-custom-keys.md`, help: `src/main/help/help_custom_keys`, tests:
+  `src/test/bash/test_functions_ukey.sh`.
+
 - **`functions_last_command.sh`** — `last_command` / `lc` / `CTRL+X+L`: re-run a previous shell
   command. Reads bash's own `history` builtin (no separate tracking file, unlike recent dirs),
   deduplicated and capped at `NIXLPER_LAST_COMMAND_MAX` (default `50`). Same hybrid

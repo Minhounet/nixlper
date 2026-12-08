@@ -217,6 +217,7 @@ export NIXLPER_REPLACE_SNAPSHOT="\${NIXLPER_REPLACE_SNAPSHOT:-true}"
 export NIXLPER_PORT_CHECK_SHOW_CMDLINE="\${NIXLPER_PORT_CHECK_SHOW_CMDLINE:-true}"
 export NIXLPER_SSH_CONNECTIONS_FILE="\${NIXLPER_SSH_CONNECTIONS_FILE:-\${HOME}/.config/nixlper/ssh_connections}"
 export NIXLPER_SSH_IDENTITY_FILE="\${NIXLPER_SSH_IDENTITY_FILE:-\${HOME}/.ssh/nixlper_id_rsa}"
+export NIXLPER_UKEYS_FILE="\${NIXLPER_UKEYS_FILE:-\${HOME}/.config/nixlper/userkeys}"
 EOF
   chmod 644 /etc/nixlper/nixlper.conf
 
@@ -367,6 +368,9 @@ function _i_load_bindings() {
 
     # last command - annotation already in functions_last_command.sh
     bind '"\C-x\C-l": "last_command\15"'
+
+    # custom bindings (ukey) - loaded last so that any chord colliding with a nixlper binding is skipped, not overridden
+    _i_ukey_load
   fi
 }
 

@@ -57,6 +57,7 @@ Les modifications prennent effet dans les nouveaux shells. Pour les appliquer im
 | `NIXLPER_CUSTOM_DIR` | Chemin du répertoire de scripts personnalisés |
 | `NIXLPER_SSH_CONNECTIONS_FILE` | Chemin du fichier de connexions SSH |
 | `NIXLPER_SSH_IDENTITY_FILE` | Clé SSH d'identité par défaut |
+| `NIXLPER_UKEYS_FILE` | Chemin du fichier des touches personnalisées (`ukey`) |
 | `NIXLPER_LOGTAIL_LINES` | Lignes initiales affichées par `logtail` avant de suivre (défaut `10`) |
 
 ---

@@ -31,6 +31,7 @@ Then open a new shell. That's it.
 | 📋 Copy & move files | [Files & Folders](feature-files-folders.md) |
 | 🎯 Collect files from anywhere and transfer them | [Target Staging](feature-target-staging.md) |
 | 🔁 Automate repetitive commands | [Macros](feature-macros.md) |
+| ⌨️ Bind your own commands to key chords | [Custom Keys](feature-custom-keys.md) |
 | ⚙️ Customize nixlper to your taste | [Configuration](feature-configuration.md) |
 | 🔑 Connect to SSH hosts instantly | [SSH Connections](feature-ssh.md) |
 | ⚡ Kill processes by name or port | [Process Management](feature-processes.md) |

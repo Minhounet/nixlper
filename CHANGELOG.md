@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`ukey` custom key bindings** (`functions_ukey.sh`): `ukey add F1 'git status' 'short status'` binds `CTRL+X CTRL+F`, then `1`, to your own command; `ukey rm`, `ukey list` (source, keys and purpose of the nixlper, custom and other `CTRL+X` bindings) and `ukey free` (letters and digits still available, leaving out `I`, `M` and `H`, which are Tab, Enter and Backspace) complete it. A chord is refused whenever anything is already bound on it, in nixlper, readline, `~/.inputrc` or an earlier custom binding, or when a binding on the letter alone would fire first, so an existing shortcut is never overridden. Bindings are saved in `~/.config/nixlper/userkeys` (`NIXLPER_UKEYS_FILE`) and re-bound at each login; an entry that later collides is skipped with an error.
+
 ## [2.8.0] - 2026-11-27
 
 ### Added

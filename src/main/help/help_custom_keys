@@ -1,0 +1,18 @@
+########################################################################################################################
+# Help for custom key bindings
+########################################################################################################################
+Bind your own command to a chord: CTRL + X, CTRL + <letter>, release, then a digit (a numpad digit works).
+A chord is written as the letter followed by the digit: F1 is CTRL + X, CTRL + F, release, then 1.
+Nothing is ever overridden: a chord is refused when anything is already bound on it (nixlper, readline,
+~/.inputrc or an earlier custom binding), or when a binding on the letter alone would fire first.
+------------------------------------------------------------------------------------------------------------------------
+ukey add CHORD 'COMMAND' [DESCRIPTION]   bind the chord; pressing it types COMMAND and runs it
+                                         e.g. ukey add F1 'git status' 'short status'
+ukey rm CHORD                            remove a custom binding
+ukey list                                table of the nixlper, custom and other CTRL + X bindings (source, keys, what)
+ukey free                                the letters and digits that are still free (I, M and H are left out: Tab, Enter, Backspace)
+------------------------------------------------------------------------------------------------------------------------
+Bindings are saved one per line in ~/.config/nixlper/userkeys ("CHORD|description|command") and re-bound at every
+login. An entry that collides with a binding added later (for example by a nixlper update) is skipped with an error
+message, never overridden.
+  NIXLPER_UKEYS_FILE  — path to the custom bindings file
