@@ -1,8 +1,8 @@
 # NIXLPER
 
-> 🚀 **Current version: v2.8.0** — [Release notes](https://github.com/Minhounet/nixlper/releases)
+> 🚀 **Current version: v2.9.0** — [Release notes](https://github.com/Minhounet/nixlper/releases)
 >
-> **What's new in v2.8.0:** Adds/updates: `ik --exact` strict matching, RPM/DEB admin notice location, Config templates out of sync.
+> **What's new in v2.9.0:** Adds/updates: `ukey` custom key bindings.
 >
 > Nixlper evolves constantly. Tagged releases are stable snapshots. Two channels are available: **stable** (default, tagged releases) and **edge** (rolling build of every commit on `main`, not an official release). See [Updates](#updates) for installation commands.
 
